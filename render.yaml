@@ -1,0 +1,25 @@
+# render.yaml defines two services in a single repository: backend and frontend
+# see https://render.com/docs/render-yaml for syntax details
+
+services:
+  - type: web
+    name: legal-api-backend
+    env: docker
+    plan: free
+    branch: main
+    # point to the backend Dockerfile
+    dockerfilePath: Dockerfile.backend
+    envVars:
+      - key: DATABASE_URL
+        # set this value in the Render dashboard or via `render env` CLI
+        value: "${DATABASE_URL}"
+
+  - type: web
+    name: legal-frontend
+    env: docker
+    plan: free
+    branch: main
+    dockerfilePath: Dockerfile.frontend
+    # no special env vars are required for the frontend; it will call the API
+
+# you can add additional services (workers, cron jobs, etc.) below

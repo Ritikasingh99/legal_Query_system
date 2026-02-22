@@ -1,0 +1,28 @@
+# Dockerfile for the FastAPI backend
+# builds the backend service for Render (or any other container host)
+
+FROM python:3.11-slim
+
+# set a working directory
+WORKDIR /app
+
+# copy requirements and install
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy application code
+COPY backend ./backend
+COPY alembic.ini .
+COPY alembic ./alembic
+COPY scripts ./scripts
+COPY data ./data
+
+# make sure Python can import the package
+ENV PYTHONPATH=/app
+
+# expose the default Uvicorn port
+EXPOSE 8000
+
+# run migrations then start the server
+# the DATABASE_URL environment variable must be set by the host
+CMD ["sh", "-c", "alembic upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]

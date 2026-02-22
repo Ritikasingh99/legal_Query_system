@@ -1,0 +1,22 @@
+# Dockerfile for the Streamlit frontend
+# this container can be used on Render, Vercel's Docker builder, or any other host
+
+FROM python:3.11-slim
+WORKDIR /app
+
+# install dependencies (same requirements list is sufficient)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy only the frontend code
+COPY frontend ./frontend
+
+# expose Streamlit's default port (8501)
+EXPOSE 8501
+
+# use Streamlit environment variable to respect port
+ENV STREAMLIT_SERVER_PORT=8501
+ENV STREAMLIT_SERVER_ADDRESS=0.0.0.0
+
+# start Streamlit app
+CMD ["streamlit", "run", "frontend/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]

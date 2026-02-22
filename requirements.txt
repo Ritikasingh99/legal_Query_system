@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+psycopg2-binary
+sqlalchemy
+alembic
+pydantic
+streamlit
+python-dotenv
+sentence-transformers
+rich

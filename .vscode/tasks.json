@@ -1,0 +1,21 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Backend",
+            "type": "shell",
+            "command": "uvicorn backend.main:app --reload",
+            "group": "build",
+            "presentation": {"reveal": "always"},
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Frontend",
+            "type": "shell",
+            "command": "streamlit run frontend/app.py",
+            "group": "build",
+            "presentation": {"reveal": "always"},
+            "problemMatcher": []
+        }
+    ]
+}
